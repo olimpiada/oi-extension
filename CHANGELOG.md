@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 2026.0.1
 
 First public release. Changes from 0.0.11, the version shipped on contest
 machines:

@@ -74,7 +74,7 @@ Pobierz plik `.vsix` z [Releases](https://github.com/olimpiada/oi-extension/rele
 i zainstaluj go:
 
 ```sh
-codium --install-extension oi-extension-0.1.0.vsix
+codium --install-extension oi-extension-2026.0.1.vsix
 ```
 
 albo w edytorze: widok Extensions, menu `…`, „Install from VSIX…”.
@@ -97,8 +97,11 @@ debugowania, cytowanie ścieżek), jest w `lib/flags.js` i ma testy w `test/`.
 
 ### Wydanie
 
+Wersje są jak w paczkach OI: `<rok>.<główna>.<kolejna>`, np. `2026.0.1`
+(VS Code wymaga trzech liczb bez zer na początku).
+
 1. Podbij `version` w `package.json` i dopisz zmiany do `CHANGELOG.md`.
-2. Utwórz na GitHubie release z tagiem `v<wersja>`, np. `v0.1.0`.
+2. Utwórz na GitHubie release z tagiem `v<wersja>`, np. `v2026.0.1`.
 3. Workflow `Build` sprawdzi, że tag zgadza się z wersją, zbuduje `.vsix`
    i dołączy go do release'u.
 
