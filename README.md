@@ -65,8 +65,12 @@ w standardowych pakietach (`g++`). Na Fedorze trzeba doinstalować
 - do debugowania rozszerzenie [CodeLLDB](https://open-vsx.org/extension/vadimcn/vscode-lldb),
 - VSCodium albo VS Code 1.85 lub nowsze.
 
-Działa na Linuksie i macOS. Na Windowsie działają Skompiluj i Debuguj,
-a Uruchom nie, bo polecenie w terminalu zakłada powłokę POSIX.
+Działa na Linuksie, macOS i Windowsie. Na Windowsie potrzebny jest `g++`
+z MinGW-w64 (np. z [MSYS2](https://www.msys2.org/)) w `PATH`. Uruchom
+odpala tam program przez `cmd.exe`, niezależnie od domyślnej powłoki
+terminala, a przed kompilacją zamyka poprzedni terminal tego pliku, bo
+Windows nie pozwala nadpisać działającego `.exe`. Starsze kompilatory nie
+znają `-std=c++23`; wtedy ustaw `CXXFLAGS`, np. `-std=c++20 -O3 -static`.
 
 ## Instalacja
 
@@ -81,7 +85,7 @@ Można też pobrać plik `.vsix` z [Releases](https://github.com/olimpiada/oi-ex
 i zainstalować go:
 
 ```sh
-codium --install-extension oi-extension-2026.0.1.vsix
+codium --install-extension oi-extension-2026.0.2.vsix
 ```
 
 albo w edytorze: widok Extensions, menu `…`, „Install from VSIX…”.

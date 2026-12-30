@@ -2,7 +2,7 @@
   "name": "oi-extension",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "2026.0.1",
+  "version": "2026.0.2",
   "publisher": "olimpiada",
   "license": "MIT",
   "contributors": [

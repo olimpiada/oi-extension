@@ -3,7 +3,6 @@
   "There is no active C++ file to build.": "There is no active C++ file to build.",
   "Build works only for C++ files (`.cpp`, `.cc`, `.cxx`).": "Build works only for C++ files (`.cpp`, `.cc`, `.cxx`).",
   "Compiled to {0}": "Compiled to {0}",
-  "Run is not supported on Windows. Use Build or Debug instead.": "Run is not supported on Windows. Use Build or Debug instead.",
   "There is no active C++ file to run.": "There is no active C++ file to run.",
   "Run works only for C++ files (`.cpp`, `.cc`, `.cxx`).": "Run works only for C++ files (`.cpp`, `.cc`, `.cxx`).",
   "Use as stdin": "Use as stdin",

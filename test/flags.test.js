@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
   buildRunCommand,
+  buildWindowsRunArgs,
   defaultCxxFlags,
   isCppFile,
   pickDebugCxxFlags,
@@ -45,6 +46,14 @@ test("shellQuote and buildRunCommand quote paths for a POSIX shell", () => {
   assert.equal(shellQuote("/tmp/it's a"), `'/tmp/it'\\''s a'`);
   assert.equal(buildRunCommand("/tmp/a b/a"), `'/tmp/a b/a'`);
   assert.equal(buildRunCommand("/tmp/a", "/tmp/in 1.txt"), `'/tmp/a' < '/tmp/in 1.txt'`);
+});
+
+test("buildWindowsRunArgs runs the binary through cmd.exe /k", () => {
+  assert.equal(buildWindowsRunArgs("C:\\a b\\a.exe"), `/d /s /k ""C:\\a b\\a.exe""`);
+  assert.equal(
+    buildWindowsRunArgs("C:\\a b\\a.exe", "C:\\t\\in 1.txt"),
+    `/d /s /k ""C:\\a b\\a.exe" < "C:\\t\\in 1.txt""`
+  );
 });
 
 test("isCppFile accepts .cpp, .cc and .cxx in any case", () => {

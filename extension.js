@@ -3,6 +3,7 @@ const { basename, dirname, extname, join } = require("path");
 const { window, commands, debug, workspace, ProgressLocation, Uri, l10n } = require("vscode");
 const {
   buildRunCommand,
+  buildWindowsRunArgs,
   defaultCxxFlags,
   isCppFile,
   pickDebugCxxFlags,
@@ -55,13 +56,6 @@ async function buildCppFile(uri) {
 }
 
 async function runCppFile(uri, chooseInput) {
-  if (process.platform === "win32") {
-    window.showInformationMessage(
-      l10n.t("Run is not supported on Windows. Use Build or Debug instead.")
-    );
-    return;
-  }
-
   const target = await prepareCppFile(uri, {
     noFile: l10n.t("There is no active C++ file to run."),
     notCpp: l10n.t("Run works only for C++ files (`.cpp`, `.cc`, `.cxx`).")
@@ -98,14 +92,56 @@ async function runCppFile(uri, chooseInput) {
     previous.dispose();
   }
 
-  const terminal = window.createTerminal({
-    name: l10n.t("Run {0}", basename(sourcePath)),
-    cwd: dirname(sourcePath)
-  });
+  const name = l10n.t("Run {0}", basename(sourcePath));
+  const cwd = dirname(sourcePath);
+  let terminal;
+  if (process.platform === "win32") {
+    // The default shell on Windows may be PowerShell, cmd or Git Bash, and
+    // each needs a different command, so run the program through cmd.exe
+    // given as the terminal's shell, whatever the default is.
+    terminal = window.createTerminal({
+      name,
+      cwd,
+      shellPath: process.env.ComSpec || "cmd.exe",
+      shellArgs: buildWindowsRunArgs(binaryPath, inputPath)
+    });
+  } else {
+    terminal = window.createTerminal({ name, cwd });
+    terminal.sendText(buildRunCommand(binaryPath, inputPath));
+  }
   runTerminals.set(sourcePath, terminal);
-
   terminal.show(true);
-  terminal.sendText(buildRunCommand(binaryPath, inputPath));
+}
+
+// Windows does not let the compiler overwrite a binary that is still
+// running, so the run terminal of the file (and its program) is closed
+// before compiling. On Linux and macOS the old run is kept until the new
+// binary is ready.
+async function closeRunTerminal(sourcePath) {
+  const terminal = runTerminals.get(sourcePath);
+  if (!terminal) {
+    return;
+  }
+  runTerminals.delete(sourcePath);
+  if (terminal.exitStatus !== undefined) {
+    terminal.dispose();
+    return;
+  }
+
+  await new Promise((resolve) => {
+    const timer = setTimeout(finish, 3000);
+    const subscription = window.onDidCloseTerminal((closed) => {
+      if (closed === terminal) {
+        finish();
+      }
+    });
+    function finish() {
+      clearTimeout(timer);
+      subscription.dispose();
+      resolve();
+    }
+    terminal.dispose();
+  });
 }
 
 async function debugCppFile(uri) {
@@ -233,6 +269,9 @@ async function compileCppDocument({ document, compiler }, flags, purpose) {
 
   compiling = true;
   try {
+    if (process.platform === "win32") {
+      await closeRunTerminal(sourcePath);
+    }
     await window.withProgress(
       {
         location: ProgressLocation.Notification,

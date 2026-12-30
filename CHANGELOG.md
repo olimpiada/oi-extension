@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.0.2
+
+- Run and Run with Input File work on Windows. The program runs through
+  `cmd.exe` whatever the default terminal shell is, and the file's previous
+  run terminal is closed before compiling, since Windows cannot overwrite a
+  running `.exe`. Linux and macOS behave as before.
+- Releases are published to Open VSX from CI.
+
 ## 2026.0.1
 
 First public release. Changes from 0.0.11, the version shipped on contest
