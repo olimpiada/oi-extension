@@ -70,8 +70,15 @@ a Uruchom nie, bo polecenie w terminalu zakłada powłokę POSIX.
 
 ## Instalacja
 
-Pobierz plik `.vsix` z [Releases](https://github.com/olimpiada/oi-extension/releases)
-i zainstaluj go:
+Rozszerzenie jest na [Open VSX](https://open-vsx.org/extension/olimpiada/oi-extension),
+więc w VSCodium wystarczy wyszukać „OI Extension” w widoku Extensions albo:
+
+```sh
+codium --install-extension olimpiada.oi-extension
+```
+
+Można też pobrać plik `.vsix` z [Releases](https://github.com/olimpiada/oi-extension/releases)
+i zainstalować go:
 
 ```sh
 codium --install-extension oi-extension-2026.0.1.vsix
@@ -102,8 +109,9 @@ Wersje są jak w paczkach OI: `<rok>.<główna>.<kolejna>`, np. `2026.0.1`
 
 1. Podbij `version` w `package.json` i dopisz zmiany do `CHANGELOG.md`.
 2. Utwórz na GitHubie release z tagiem `v<wersja>`, np. `v2026.0.1`.
-3. Workflow `Build` sprawdzi, że tag zgadza się z wersją, zbuduje `.vsix`
-   i dołączy go do release'u.
+3. Workflow `Build` sprawdzi, że tag zgadza się z wersją, zbuduje `.vsix`,
+   dołączy go do release'u i opublikuje na Open VSX (trusted publishing,
+   environment `openvsx`, bez tokenu w repo).
 
 Każdy push i pull request też buduje `.vsix`; jest w artefaktach przebiegu.
 
