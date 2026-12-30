@@ -106,7 +106,7 @@ Każdy push i pull request też buduje `.vsix`; jest w artefaktach przebiegu.
 
 ## Autorzy
 
-- tkwiatkowski
+- Tomasz Kwiatkowski
 - Mateusz Masiarz
 
 ## Licencja
