@@ -1,0 +1,8 @@
+{
+  "extension.displayName": "OI Extension",
+  "extension.description": "Kompiluje, uruchamia i debuguje aktywny plik C++ jednym klawiszem, z tymi samymi flagami kompilatora co sprawdzarka Olimpiady Informatycznej.",
+  "command.build.title": "Skompiluj aktywny plik C++",
+  "command.run.title": "Uruchom aktywny plik C++",
+  "command.runFile.title": "Uruchom aktywny plik C++ z pliku wejściowego",
+  "command.debug.title": "Debuguj aktywny plik C++"
+}

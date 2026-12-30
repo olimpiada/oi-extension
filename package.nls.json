@@ -1,0 +1,8 @@
+{
+  "extension.displayName": "OI Extension",
+  "extension.description": "Build, run and debug the active C++ file with one key, using the same compiler flags as the Polish Olympiad in Informatics judge.",
+  "command.build.title": "Build Active C++ File",
+  "command.run.title": "Run Active C++ File",
+  "command.runFile.title": "Run Active C++ File with Input File",
+  "command.debug.title": "Debug Active C++ File"
+}

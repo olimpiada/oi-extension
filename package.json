@@ -1,0 +1,121 @@
+{
+  "name": "oi-extension",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "version": "0.1.0",
+  "publisher": "olimpiada",
+  "license": "MIT",
+  "contributors": [
+    "tkwiatkowski",
+    "Mateusz Masiarz"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/olimpiada/oi-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/olimpiada/oi-extension/issues"
+  },
+  "files": [
+    "extension.js",
+    "lib/**",
+    "l10n/**",
+    "package.nls*.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "package": "vsce package"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "l10n": "./l10n",
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "c++",
+    "competitive programming",
+    "olimpiada informatyczna",
+    "oi"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "oiExtension.buildActiveCppFile",
+        "title": "%command.build.title%",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "oiExtension.runActiveCppFile",
+        "title": "%command.run.title%",
+        "icon": "$(play)"
+      },
+      {
+        "command": "oiExtension.runActiveCppFileChooseInput",
+        "title": "%command.runFile.title%",
+        "icon": "$(file)"
+      },
+      {
+        "command": "oiExtension.debugActiveCppFile",
+        "title": "%command.debug.title%",
+        "icon": "$(debug-alt)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "oiExtension.runActiveCppFile",
+        "key": "f5",
+        "when": "editorTextFocus && !inDebugMode && resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i"
+      },
+      {
+        "command": "oiExtension.debugActiveCppFile",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "editorTextFocus && !inDebugMode && resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "oiExtension.runActiveCppFile",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i",
+          "group": "navigation@0"
+        },
+        {
+          "command": "oiExtension.runActiveCppFileChooseInput",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i",
+          "group": "navigation@1"
+        },
+        {
+          "command": "oiExtension.debugActiveCppFile",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i",
+          "group": "navigation@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "oiExtension.buildActiveCppFile",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i"
+        },
+        {
+          "command": "oiExtension.runActiveCppFile",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i"
+        },
+        {
+          "command": "oiExtension.runActiveCppFileChooseInput",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i"
+        },
+        {
+          "command": "oiExtension.debugActiveCppFile",
+          "when": "resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx)$/i"
+        }
+      ]
+    }
+  }
+}
